@@ -1,0 +1,54 @@
+/* Đặt màu nền tổng thể */
+body {
+    background-color: #e8f1f8; /* Xanh pastel nhạt */
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Khung chứa nội dung */
+.container {
+    background-color: white; /* Nền trắng để nội dung nổi bật */
+    width: 60%;
+    margin: 50px auto;
+    padding: 30px;
+    border-radius: 15px; /* Bo tròn đẹp mắt */
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.1); /* Đổ bóng mềm */
+    text-align: center;
+}
+
+/* Ảnh đại diện */
+.avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin-bottom: 20px;
+    border: 3px solid #6ea8fe;
+}
+
+/* Tiêu đề chính */
+h1 {
+    color: #4a6fa5; 
+}
+
+/* Văn bản */
+p {
+    color: #555;
+    font-size: 18px;
+}
+
+/* Nút bấm */
+button {
+    background-color: #6ea8fe;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #497fd8; /* Khi di chuột thì đậm hơn */
+}

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Giới thiệu bản thân</title>
+    <style>
+        /* 🌈 Toàn trang */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #e3f2fd, #e0f7fa);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            transition: background 0.8s ease, color 0.8s ease;
+            overflow: hidden;
+        }
+
+        /* 💎 Khối container chính */
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            width: 550px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            transform: scale(0.95);
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        /* ✨ Hiệu ứng xuất hiện */
+        @keyframes fadeIn {
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* 🧑‍💻 Ảnh đại diện */
+        .avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 5px solid #42a5f5;
+            object-fit: cover;
+            box-shadow: 0 0 20px rgba(66, 165, 245, 0.4);
+            animation: floatAvatar 4s ease-in-out infinite;
+        }
+
+        /* 🎈 Ảnh trôi nhẹ */
+        @keyframes floatAvatar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        h1 {
+            color: #1565c0;
+            font-size: 28px;
+            margin-top: 20px;
+            animation: slideIn 1s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        p {
+            color: #444;
+            font-size: 17px;
+            margin: 8px 0;
+        }
+
+        /* 🔘 Nút chính */
+        button {
+            background-color: #42a5f5;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 10px 25px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #1e88e5;
+            transform: scale(1.1);
+            box-shadow: 0 0 15px rgba(30, 136, 229, 0.6);
+        }
+
+        /* 🌙 Nút chế độ ban đêm */
+        #toggle-mode {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #1565c0;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 10px 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        #toggle-mode:hover {
+            background: #0d47a1;
+            transform: scale(1.05);
+        }
+
+        /* 🌌 Chế độ ban đêm */
+        body.dark {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #eee;
+        }
+
+        body.dark .container {
+            background: #1e1e2e;
+            box-shadow: 0 0 20px rgba(255,255,255,0.1);
+        }
+
+        body.dark h1 {
+            color: #90caf9;
+        }
+
+        body.dark p {
+            color: #ccc;
+        }
+
+        body.dark button {
+            background-color: #90caf9;
+            color: #1e1e2e;
+        }
+
+        body.dark button:hover {
+            background-color: #64b5f6;
+        }
+
+        body.dark #toggle-mode {
+            background: #90caf9;
+            color: #1e1e2e;
+        }
+
+        /* 💫 Hiệu ứng bong bóng */
+        .bubble {
+            position: absolute;
+            bottom: -50px;
+            width: 20px;
+            height: 20px;
+            background: rgba(66, 165, 245, 0.5);
+            border-radius: 50%;
+            animation: float 6s infinite ease-in;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-800px) scale(0.5);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button id="toggle-mode" onclick="toggleDarkMode()">🌙 Ban đêm</button>
+
+    <div class="container">
+        <img src="c:\Users\toans\OneDrive\Documents\MINH QUÂN.jpg" alt="Ảnh đại diện" class="avatar">
+        <h1>Xin chào! Mình là Nguyễn Công Minh Quân</h1>
+        <p><b>🎂 Năm sinh:</b> 26/4/2009</p>
+        <p><b>🎧 Sở thích:</b> Nghe nhạc, đá bóng, lập trình,...</p>
+        <p><b>🚀 Mục tiêu:</b> Trở thành kỹ sư công nghệ sáng tạo!</p>
+        <p><b>🧱 Đặc biệt:</b> Không Fan Mu Mà Fan Arsenal</p>
+        <button onclick="chaoBan()">👋 Chào bạn!</button>
+    </div>
+
+    <script>
+        function chaoBan() {
+            alert("Cảm ơn bạn đã ghé thăm nhé, mới tập tành làm nên hơi dở! 😊");
+            taoBongBong();
+        }
+
+        function taoBongBong() {
+            for (let i = 0; i < 10; i++) {
+                const bubble = document.createElement('div');
+                bubble.classList.add('bubble');
+                document.body.appendChild(bubble);
+                bubble.style.left = Math.random() * window.innerWidth + 'px';
+                bubble.style.width = bubble.style.height = (Math.random() * 20 + 10) + 'px';
+                bubble.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                setTimeout(() => bubble.remove(), 6000);
+            }
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark');
+            const btn = document.getElementById('toggle-mode');
+            btn.textContent = document.body.classList.contains('dark') ? '🌞 Ban ngày' : '🌙 Ban đêm';
+        }
+    </script>
+</body>
+</html>
+
